@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this repository or its results, please cite it as below."
+type: software
+title: "African Context Tool Calling with Small Language Models: A Reproducible QLoRA Study"
+version: 0.1.0
+date-released: "2026-12-29"
+authors:
+  - name: "maick-code"
+repository-code: "https://github.com/maick-code/airf-slm-tool-calling-hackathon"
+license: MIT
+keywords:
+  - small language models
+  - tool calling
+  - QLoRA
+  - African NLP
+  - Gemma

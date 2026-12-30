@@ -1,0 +1,19 @@
+# Runtime dependencies for the notebooks and the `src/` package.
+# Colab already provides a compatible torch build; the notebooks install the
+# remaining packages with the same version bounds used below.
+# After your first run, record the exact resolved versions with:
+#   python -m pip freeze > results/environment.lock.txt
+
+# Core deep-learning stack
+torch>=2.5,<3
+transformers>=4.51,<5
+peft>=0.15,<1
+accelerate>=1.6,<2
+bitsandbytes>=0.45
+huggingface_hub>=0.25
+
+# Data, configuration and analysis
+numpy>=1.26,<3
+pandas>=2.2,<3
+matplotlib>=3.8,<4
+PyYAML>=6.0,<7

@@ -1,65 +1,69 @@
-# African SLM Tool Calling Hackathon
+# African Context Tool Calling with Small Language Models
 
-> **Can a small language model turn everyday requests from across Africa into the right actions?**
+**A reproducible QLoRA study of Gemma 3 1B on the African SLM Tool Calling benchmark**
 
-AI assistants are moving beyond simply answering questions.
+> Research portfolio project prepared for an application to the **AIMS Master's programme**.
+> Original benchmark and data: [African SLM Tool Calling Hackathon](https://github.com/aims-ai-research-foundations/airf-slm-tool-calling-hackathon) (AIMS AI Research Foundations).
 
-Instead of telling you how to buy airtime, an assistant can **buy the airtime for you**. Instead of explaining how to send money, it can **send the money**. Instead of telling you tomorrow's weather, it can **look it up for you**.
+---
 
-To do this, an AI assistant needs to know how to use **tools**.
+## Research question
 
-A tool is simply a function that lets an AI system take an action or retrieve information. For example:
+Can a **1B-parameter open-weight language model** learn to turn everyday requests from across
+Africa into **exact, structured tool calls** when fine-tuned with 4-bit QLoRA on a single
+consumer GPU (Colab T4)?
 
-```text
-send_money(recipient, amount, currency, provider)
-```
+The project studies three narrower questions:
 
-The challenge is that the model has to figure out **which tool to use and what information to give it**.
+1. How accurate is **prompt-only (zero-shot) inference** with Gemma 3 1B?
+2. How much does **QLoRA fine-tuning** improve exact-match accuracy on unseen requests?
+3. **Where do errors remain** (wrong tool, missed value, invented value, wrong call count)?
 
-That's what you will build.
-
-Your task is to train a **small language model** that can take an everyday request, look at the tools available to it, and produce the correct tool call.
-
-And the requests won't be generic.
-
-They will come from everyday life across Africa:
-
-> "Abeg send 5k naira to Tunde on MTN MoMo."
-
-> "Buy 1,000 naira airtime for this number."
-
-> "What's the maize price around Nakuru today?"
-
-> "How much is 50,000 naira in Kenyan shillings?"
-
-> "Check my M-Pesa balance, then send 500 bob from it to Otieno."
-
-The model must understand the request, select the right tool, extract the information it needs, and return a structured call.
-
-## The Challenge
-
-For every request, your model receives a small set of available tools.
-
-Some tools are relevant. Others are distractors.
-
-For example:
-
-**Request**
-
-> "Abeg send 5k naira to Tunde on MTN MoMo."
-
-**Available tools**
+## Repository layout
 
 ```text
-send_money
-check_balance
-buy_airtime
-convert_currency
+.
+├── README.md                       # this file
+├── LICENSE                         # MIT (code)
+├── CITATION.cff                    # citation metadata
+├── requirements.txt                # runtime dependencies (Colab-compatible ranges)
+├── requirements-dev.txt            # lightweight test dependencies
+├── configs/
+│   └── qlora_gemma_1b.yaml         # single source of truth for the QLoRA run
+├── data/                           # official benchmark data (see data/README.md)
+│   ├── tools.json                  # 10 tool schemas
+│   ├── train.jsonl                 # 15,000 labelled examples
+│   ├── dev.jsonl                   # 2,000 unlabelled examples
+│   └── sample_submission.json
+├── src/
+│   ├── data_loader.py              # JSONL loading, schema validation, stratified split
+│   ├── prompt_builder.py           # structured and minimal chat prompts, target JSON
+│   ├── evaluate.py                 # official exact-match scorer + error taxonomy
+│   ├── seeding.py                  # deterministic seeds (Python/NumPy/PyTorch)
+│   ├── train.py                    # QLoRA config, tokenisation, Trainer pipeline
+│   └── inference.py                # model loading, greedy decoding, submission writing
+├── notebooks/
+│   ├── 01_data_exploration.ipynb   # CPU  – dataset validation and statistics
+│   ├── 02_baseline_prompting.ipynb # T4   – Gemma 3 1B zero-shot baseline
+│   ├── 03_qlora_training.ipynb     # T4   – QLoRA training, validation, dev submission
+│   └── 04_evaluation_and_error_analysis.ipynb # CPU – comparison and error analysis
+├── tests/                          # pytest suite (no GPU / torch needed)
+├── docs/
+│   ├── report.md                   # scientific report draft (English)
+│   ├── statement_of_purpose.md     # AIMS statement of purpose draft (English)
+│   ├── POSTER.md                   # poster / slides outline (English)
+│   └── original_readme.md          # original hackathon README (preserved)
+├── results/                        # lightweight run artifacts (see results/README.md)
+├── submission_utils.py             # official schema-safe helpers (root-level, unchanged)
+├── starter_notebook.ipynb          # original hackathon starter (preserved)
+└── train_colab_qlora.ipynb         # original hackathon QLoRA notebook (preserved)
 ```
 
-The model should recognise that this is a `send_money` request and extract the relevant information.
+## Task and metric
 
-The expected output is:
+Each example gives an English request from one of nine African countries (Nigeria, Ghana,
+Kenya, Uganda, Tanzania, Rwanda, South Africa, Zambia, Ethiopia) and **4–6 offered tools**
+from a set of 10. The model must return the correct tool call(s), with every parameter:
 
 ```json
 {
@@ -73,554 +77,113 @@ The expected output is:
 }
 ```
 
-That's the entire challenge:
+Rules (full details in [`data/README.md`](data/README.md)):
 
-> **Given a request and a set of tools, make the correct tool call.**
+- every parameter value must come from the request; missing values are `null` and must
+  **never be inferred** from country, provider, name or context;
+- multi-action requests need an **ordered list** of calls;
+- the only metric is **exact-match accuracy**: the tool and every parameter must match.
 
-## Why Small Language Models?
+## Method
 
-Large language models can be very capable at tool use. But they are also expensive and difficult to run in resource-constrained environments.
+| Component | Choice |
+|---|---|
+| Base model | `google/gemma-3-1b-it` (1B parameters, open weights) |
+| Validation split | 300 training rows held out **before** training, 100 per category, stratified, seed 2026 |
+| Training pool | 14,700 rows (all official training rows minus the 300 validation rows) |
+| Baseline | zero-shot prompting, 4-bit NF4 model, greedy decoding |
+| Fine-tuning | QLoRA: NF4 4-bit base + LoRA adapters, loss on assistant answer tokens only |
+| LoRA | rank 8, alpha 16, dropout 0.05, attention + MLP projections |
+| Optimisation | lr 1e-4, cosine schedule, warmup 3%, 1 epoch, effective batch 16, max length 1536 |
+| Decoding | greedy, JSON extraction and schema-safe coercion (`submission_utils.py`) |
+| Final submission option | retrain the same recipe on all 15,000 rows (`FINAL_TRAIN_ON_ALL = True` in notebook 03) |
 
-This hackathon asks a different question:
+The exact hyper-parameters live in [`configs/qlora_gemma_1b.yaml`](configs/qlora_gemma_1b.yaml) and are
+saved next to every adapter as `qlora_config.json`.
 
-> **How capable can a small language model become when we train it specifically for tool calling?**
+## Reproducing the study
 
-You will work with models of up to **4 billion parameters** and experiment with techniques such as fine-tuning, synthetic data generation, prompting and inference strategies.
+### On Google Colab (T4 GPU)
 
-The goal is not to build the biggest model.
+1. Accept the Gemma licence on Hugging Face and add a Colab Secret named `HF_TOKEN`
+   (never commit the token).
+2. Run `notebooks/01_data_exploration.ipynb` (CPU, seconds) — writes `results/dataset_summary.json`.
+3. Run `notebooks/02_baseline_prompting.ipynb` (T4, ~10–15 min) — writes
+   `results/baseline_zero_shot_validation.json` and `results/baseline_zero_shot_predictions.json`.
+4. Run `notebooks/03_qlora_training.ipynb` (T4, plan ~2–3 h total: 45–90 min training plus
+   greedy generation for 300 validation and 2,000 dev requests) — writes the adapter,
+   `results/qlora_validation.json`, predictions and `results/submission_dev/submission.zip`.
+   The adapter is saved after training, so the dev-generation cell reloads it from disk and can
+   be rerun in a fresh session after a Colab disconnect.
+5. Run `notebooks/04_evaluation_and_error_analysis.ipynb` (CPU) — writes
+   `results/evaluation_comparison.json`.
 
-The goal is to build the **most accurate small model**.
+Each notebook bootstraps the repository itself (it clones this repository into `/content/AIMS`
+on Colab and imports the `src/` package). To persist an adapter across Colab disconnects, set
+`output_dir` in the YAML config to a Google Drive path before training.
 
-## T4 QLoRA experiment
+### Locally (CPU, for development and tests)
 
-[`train_colab_qlora.ipynb`](train_colab_qlora.ipynb) is a separate Colab candidate for Gemma 3 1B: NF4 4-bit QLoRA, one epoch on the 15,000 official training examples only, then greedy inference and a Codabench-format ZIP. It deliberately creates no train/validation split, uses no synthetic examples, and does not report a local accuracy. It has not been evaluated on Codabench; the leaderboard score is the only benchmark result.
-
-## Rules
-
-- Use any open-weight model with **at most 4B parameters**. Gemma 3 270M, 1B and 4B, and FunctionGemma 270M are recommended.
-- No API calls or larger models may be used when generating predictions.
-- Any training technique is allowed, including fine-tuning, synthetic data generation, prompting and decoding strategies.
-- You may augment the training data.
-- You may not manually label development or test examples.
-
-# Dataset
-
-The dataset is deliberately simple.
-
-Each training example contains:
-
-```text
-request
-available tools
-correct tool
-parameters
+```bash
+python -m pip install -r requirements-dev.txt   # full runtime needs a GPU stack; tests do not
+python -m pytest -q                              # unit tests: validation, prompts, scoring, config
 ```
 
-The dataset teaches the model to map **English-language requests in African contexts** to the appropriate tool and its parameters.
+After a real run, record the resolved environment:
 
-## Tool Schemas
-
-Before the competition, you receive the schemas for the tools available in the benchmark.
-
-A tool schema tells the model what a tool does and what parameters it expects.
-
-For example:
-
-```json
-{
-  "name": "send_money",
-  "description": "Send money to another person.",
-  "parameters": {
-    "recipient": "string",
-    "amount": "number",
-    "currency": "string",
-    "provider": "string"
-  }
-}
+```bash
+python -m pip freeze > results/environment.lock.txt
 ```
 
-<details>
-<summary><b>See all 10 tool schemas</b></summary>
-
-The complete benchmark contains **10 tools**:
-
-```json
-[
-  {
-    "name": "send_money",
-    "description": "Send money to another person.",
-    "parameters": {
-      "recipient": "string",
-      "amount": "number",
-      "currency": "string",
-      "provider": "string"
-    }
-  },
-  {
-    "name": "buy_airtime",
-    "description": "Buy mobile airtime.",
-    "parameters": {
-      "phone": "string",
-      "amount": "number",
-      "network": "string"
-    }
-  },
-  {
-    "name": "buy_data",
-    "description": "Buy a mobile data bundle.",
-    "parameters": {
-      "phone": "string",
-      "amount": "number",
-      "network": "string"
-    }
-  },
-  {
-    "name": "check_balance",
-    "description": "Check a mobile money account balance.",
-    "parameters": {
-      "provider": "string"
-    }
-  },
-  {
-    "name": "buy_electricity_token",
-    "description": "Purchase an electricity token.",
-    "parameters": {
-      "meter_number": "string",
-      "amount": "number",
-      "currency": "string"
-    }
-  },
-  {
-    "name": "report_outage",
-    "description": "Report an electricity outage.",
-    "parameters": {
-      "location": "string"
-    }
-  },
-  {
-    "name": "get_crop_price",
-    "description": "Get the current market price of a crop.",
-    "parameters": {
-      "crop": "string",
-      "location": "string"
-    }
-  },
-  {
-    "name": "get_weather",
-    "description": "Get the weather forecast for a location.",
-    "parameters": {
-      "location": "string",
-      "date": "string"
-    }
-  },
-  {
-    "name": "convert_currency",
-    "description": "Convert an amount from one currency to another.",
-    "parameters": {
-      "amount": "number",
-      "from_currency": "string",
-      "to_currency": "string"
-    }
-  },
-  {
-    "name": "set_reminder",
-    "description": "Set a reminder for the user.",
-    "parameters": {
-      "task": "string",
-      "date": "string",
-      "time": "string"
-    }
-  }
-]
-```
-
-</details>
-
-Each individual example contains **4–6 of these tools**, including the relevant tool and distractors.
-
-## Training Examples
-
-The training data is intentionally simple.
-
-<details>
-<summary><b>Example 1</b>: “Abeg send 5k naira to Tunde on MTN MoMo.”</summary>
-
-```json
-{
-  "request": "Abeg send 5k naira to Tunde on MTN MoMo.",
-  "tools": [
-    "send_money",
-    "check_balance",
-    "buy_airtime",
-    "convert_currency"
-  ],
-  "tool": "send_money",
-  "parameters": {
-    "recipient": "Tunde",
-    "amount": 5000,
-    "currency": "NGN",
-    "provider": "MTN MoMo"
-  }
-}
-```
-
-</details>
-
-<details>
-<summary><b>Example 2</b>: “Buy 1,000 naira airtime for this number 08031234567 on Airtel.”</summary>
-
-```json
-{
-  "request": "Buy 1,000 naira airtime for this number 08031234567 on Airtel.",
-  "tools": [
-    "buy_airtime",
-    "buy_data",
-    "send_money",
-    "check_balance"
-  ],
-  "tool": "buy_airtime",
-  "parameters": {
-    "phone": "08031234567",
-    "amount": 1000,
-    "network": "Airtel"
-  }
-}
-```
-
-</details>
-
-<details>
-<summary><b>Example 3</b>: “What's the maize price around Nakuru today?”</summary>
-
-```json
-{
-  "request": "What's the maize price around Nakuru today?",
-  "tools": [
-    "get_crop_price",
-    "get_weather",
-    "convert_currency",
-    "set_reminder"
-  ],
-  "tool": "get_crop_price",
-  "parameters": {
-    "crop": "maize",
-    "location": "Nakuru"
-  }
-}
-```
-
-</details>
-
-<details>
-<summary><b>Example 4</b>: “How much is 50,000 naira in Kenyan shillings?”</summary>
-
-```json
-{
-  "request": "How much is 50,000 naira in Kenyan shillings?",
-  "tools": [
-    "convert_currency",
-    "send_money",
-    "get_crop_price",
-    "get_weather"
-  ],
-  "tool": "convert_currency",
-  "parameters": {
-    "amount": 50000,
-    "from_currency": "NGN",
-    "to_currency": "KES"
-  }
-}
-```
-
-</details>
-
-<details>
-<summary><b>Example 5: Multiple Tool Calls</b>: “Check my M-Pesa balance, then send 500 bob from it to Otieno.”</summary>
-
-Some requests require several actions.
-
-```json
-{
-  "request": "Check my M-Pesa balance, then send 500 bob from it to Otieno.",
-  "tools": [
-    "check_balance",
-    "send_money",
-    "buy_airtime",
-    "buy_data"
-  ],
-  "tool_calls": [
-    {
-      "tool": "check_balance",
-      "parameters": {
-        "provider": "M-Pesa"
-      }
-    },
-    {
-      "tool": "send_money",
-      "parameters": {
-        "recipient": "Otieno",
-        "amount": 500,
-        "currency": "KES",
-        "provider": "M-Pesa"
-      }
-    }
-  ]
-}
-```
-
-</details>
-
-For multiple calls, the calls must be returned **in the correct order**.
-
-## Missing Information
-
-Not every request contains everything a tool requires.
-
-For example:
-
-> "Send 2,000 naira to Tunde."
-
-The request does not specify the provider.
-
-In the training data, the missing value is represented as `null`:
-
-<details>
-<summary><b>See the training example</b></summary>
-
-```json
-{
-  "request": "Send 2,000 naira to Tunde.",
-  "tools": [
-    "send_money",
-    "check_balance",
-    "buy_airtime",
-    "convert_currency"
-  ],
-  "tool": "send_money",
-  "parameters": {
-    "recipient": "Tunde",
-    "amount": 2000,
-    "currency": "NGN",
-    "provider": null
-  }
-}
-```
-
-</details>
-
-**A model should never invent information that is not in the request.**
-
-## African Contexts
-
-The language of the benchmark is **English**, but the world represented in the data is African.
-
-<details>
-<summary><b>Countries</b></summary>
-
-Requests span:
-
-- Nigeria
-- Ghana
-- Kenya
-- Uganda
-- Tanzania
-- Rwanda
-- South Africa
-- Zambia
-- Ethiopia
-
-</details>
-
-<details>
-<summary><b>What varies across examples</b></summary>
-
-Examples vary across:
-
-- Countries, cities, towns and neighbourhoods
-- Names, relationships and titles
-- Currencies and amounts
-- Mobile money providers and networks
-- Electricity providers
-- Agricultural markets
-- Dates and times
-- Formal and informal English
-- Local expressions and chat shorthand
-- Short and detailed requests
-
-</details>
-
-<details>
-<summary><b>Example requests</b></summary>
-
-For example:
-
-> "Abeg send 5k to Tunde."
-
-> "Please transfer R200 to Thandi using Vodacom."
-
-> "Can you check whether it'll rain in Kumasi tomorrow?"
-
-> "How much is maize going for around Nakuru?"
-
-> "Set a reminder for me to call Mum at 6pm tomorrow."
-
-</details>
-
-The **dataset structure stays simple**. The diversity comes from the situations and language used in the requests.
-
-## Dataset Split
-
-| Split | Examples | Participants receive |
-|---|---:|---|
-| **Train** | 15,000 | Request + tools + answer |
-| **Dev** | 2,000 | Request + tools |
-| **Test** | 4,000 | Request + tools |
-
-The answers for **dev and test remain hidden**.
-
-The dev and test sets use different names, neighbourhoods, towns, markets and wording from the training data. The aim is to test whether your model has **learned tool calling rather than memorised examples**.
-
-The full labelling rules and value formats (amounts as numbers, ISO currency codes, phone numbers as digits, dates such as `15 March`, times such as `19:00`) are in the dataset README, [`data/README.md`](data/README.md).
-
-# Evaluation
-
-There is **one metric**:
-
-## Exact-Match Accuracy
-
-A prediction is correct only when the selected tool and **all of its parameters** match the ground truth.
-
-For multiple tool calls, **every call must be correct and in the correct order**.
-
-<details>
-<summary><b>Example: what counts as wrong</b></summary>
-
-For example, the correct answer is:
-
-```json
-{
-  "tool": "send_money",
-  "parameters": {
-    "recipient": "Tunde",
-    "amount": 5000,
-    "currency": "NGN",
-    "provider": "MTN MoMo"
-  }
-}
-```
-
-A prediction with the correct tool but `amount: 500` is wrong.
-
-A prediction with the correct tool and amount but the wrong provider is wrong.
-
-A prediction that adds a value not present in the request is wrong.
-
-</details>
-
-<details>
-<summary><b>How answers are compared</b></summary>
-
-When answers are compared:
-
-- Text ignores case, punctuation and extra spaces, so `"m-pesa"` matches `"M-Pesa"`.
-- Numbers are compared as numbers: `5000` matches `5000.0`, but the text `"5000"` does not.
-- A parameter left out counts as `null`.
-- A list containing one call is the same as that call.
-
-</details>
-
-### Score
-
-```text
-Exact-Match Accuracy =
-Completely correct predictions / Total predictions
-```
-
-For example, 3,400 completely correct predictions out of 4,000 test examples gives:
-
-**85% Exact-Match Accuracy**
-
-> **One metric. One leaderboard. Highest exact-match accuracy wins.**
-
-# Competition
-
-## Phase 1: Development
-
-Train your model using `train.jsonl`.
-
-Use `dev.jsonl` to test your approach and submit predictions to the public leaderboard.
-
-Experiment with:
-
-- Fine-tuning
-- LoRA / QLoRA
-- Synthetic data augmentation
-- Data curation
-- Prompting
-- Self-consistency
-- Ensembling
-- Other techniques you believe will improve tool-calling accuracy
-
-## Phase 2: Final
-
-Submit predictions for the hidden `test.jsonl`.
-
-The final leaderboard is determined by **Exact-Match Accuracy on the test set**.
-
-# Submission
-
-Submit a `predictions.json` file containing the prediction for every example.
-
-<details>
-<summary><b>Example <code>predictions.json</code></b></summary>
-
-For example:
-
-```json
-{
-  "dev-01234": {
-    "tool": "send_money",
-    "parameters": {
-      "recipient": "Aisha",
-      "amount": 2500,
-      "currency": "NGN",
-      "provider": "Airtel Money"
-    }
-  },
-  "dev-01235": [
-    {
-      "tool": "check_balance",
-      "parameters": {
-        "provider": "M-Pesa"
-      }
-    },
-    {
-      "tool": "send_money",
-      "parameters": {
-        "recipient": "Otieno",
-        "amount": 500,
-        "currency": "KES",
-        "provider": "M-Pesa"
-      }
-    }
-  ]
-}
-```
-
-</details>
-
-Place `predictions.json` at the top level of your submission ZIP file.
-
-The [starter notebook](starter_notebook.ipynb) will provide a baseline model and show how to train it and generate a submission.
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aims-ai-research-foundations/airf-slm-tool-calling-hackathon/blob/main/starter_notebook.ipynb)
-
-# The Question
-
-Large models can call tools.
-
-**But can a small model learn to do it reliably?**
-
-That's your challenge.
-
-**Train it. Test it. Make it call the right tool.**
+## Results
+
+> **Status: pending real runs.** No metric is reported until the notebooks have been executed
+> on a Colab T4. Fill this table from `results/evaluation_comparison.json` after notebook 03
+> and notebook 04.
+
+| Condition | Exact match (validation, n = 300) | Tool-sequence accuracy | Valid format |
+|---|---|---|---|
+| Zero-shot, Gemma 3 1B, structured prompt | TBD | TBD | TBD |
+| QLoRA adapter, Gemma 3 1B, structured prompt | TBD | TBD | TBD |
+
+Detailed per-category, per-tool and error-type tables are produced by notebook 04 and
+summarised in [`docs/report.md`](docs/report.md).
+
+## Scientific contributions of this repository
+
+1. **End-to-end reproducibility**: one YAML config, fixed seeds, saved config/training logs,
+   schema-validated data, and deterministic split logic.
+2. **Rigorous protocol**: a stratified held-out validation split separate from the official
+   unlabelled dev set, plus an optional full-data retrain for the final submission.
+3. **Behavioural analysis, not only a leaderboard score**: exact-match scorer implementing the
+   official rules, with an error taxonomy (invalid format, wrong call count, wrong tool, missed
+   value, invented value, wrong value).
+4. **Clean separation of concerns**: pure-Python data/scoring modules are unit-tested without a
+   GPU; heavy ML code is isolated in `src/train.py` and `src/inference.py`.
+5. **Documentation**: scientific report, AIMS statement of purpose, poster outline and
+   preserved original benchmark documentation.
+
+## Limitations and ethics
+
+- The benchmark is **English-only** even though it models African contexts; results do not
+  measure performance on African languages.
+- Exact match is strict: a semantically equivalent answer with a different surface form is
+  scored wrong, so the metric is a lower bound on functional correctness.
+- The task involves financial and utility actions; predictions are evaluated offline and must
+  not be used to execute real transactions without human oversight.
+- All names, phone numbers and accounts in the dataset are synthetic; no personal data is
+  processed and no API or larger model is used to generate predictions.
+- The main experiments use a single seed; multi-seed variance is listed as future work.
+
+## Original benchmark and attribution
+
+The dataset, task definition, `submission_utils.py`, `starter_notebook.ipynb` and
+`train_colab_qlora.ipynb` come from the **African SLM Tool Calling Hackathon** organised by
+AIMS AI Research Foundations. The original README is preserved in
+[`docs/original_readme.md`](docs/original_readme.md). This repository adds the scientific
+protocol, modular package, tests, notebooks and documentation described above.
+
+## License
+
+Code is released under the MIT License (see [`LICENSE`](LICENSE)). Dataset and original
+benchmark materials remain subject to their original terms.

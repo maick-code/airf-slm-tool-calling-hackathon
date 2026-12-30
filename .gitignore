@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model / experiment artifacts (large files)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+results/**/checkpoint-*/
+results/**/trainer_state.json
+results/cpu_smoke/adapter/
+results/*.log
+
+# Generated submission artifacts
+/predictions.json
+/submission.zip
+
+# Local secrets and environment
+.env
+*.key
+*.pem
