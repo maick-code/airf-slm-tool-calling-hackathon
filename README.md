@@ -47,6 +47,9 @@ The project studies three narrower questions:
 │   ├── 02_baseline_prompting.ipynb # T4   – Gemma 3 1B zero-shot baseline
 │   ├── 03_qlora_training.ipynb     # T4   – QLoRA training, validation, dev submission
 │   └── 04_evaluation_and_error_analysis.ipynb # CPU – comparison and error analysis
+├── scripts/
+│   ├── run_cpu_smoke_experiment.py # exploratory CPU-only LoRA smoke run (no GPU)
+│   └── eval_cpu_smoke.py           # resume / evaluation-only stage of the smoke run
 ├── tests/                          # pytest suite (no GPU / torch needed)
 ├── docs/
 │   ├── report.md                   # scientific report draft (English)
@@ -148,6 +151,32 @@ python -m pip freeze > results/environment.lock.txt
 
 Detailed per-category, per-tool and error-type tables are produced by notebook 04 and
 summarised in [`docs/report.md`](docs/report.md).
+
+### Exploratory CPU smoke run (local machine, no GPU)
+
+No CUDA GPU or valid Hugging Face runtime was available locally, so the official Gemma 3 1B
+experiment was **not** executed. To validate the full pipeline end-to-end on CPU, a reduced
+exploratory run was performed with a small non-gated model and must not be compared with the
+leaderboard:
+
+| Setting | Value |
+|---|---|
+| Model | `HuggingFaceTB/SmolLM2-135M-Instruct` (135M parameters) |
+| Split | 30 validation examples (10 per category), 150 training examples (50 per category), seed 2026 |
+| Prompt / adaptation | `minimal` prompt, LoRA fp32 (r=8, alpha=16, dropout 0.05), 2 epochs, lr 3e-4 |
+| Training cost (CPU, 6 cores) | 31.6 min, 38 optimizer steps, final train loss 0.663 |
+| Decoding | greedy, max 256 new tokens, schema-safe post-processing |
+
+| Condition | Exact match (n = 30) | Tool-sequence accuracy | Fallback count |
+|---|---|---|---|
+| Zero-shot SmolLM2-135M | 0.033 (1/30) | 0.133 | 30 |
+| LoRA SmolLM2-135M | 0.100 (3/30) | 0.300 | 1 |
+
+Error breakdown (LoRA): `wrong_tool` 11, `wrong_call_count` 10, `invented_value` 4,
+`missed_value` 1, `wrong_value` 1. The zero-shot score comes entirely from the schema-shaped
+fallback (all 30 raw outputs failed JSON parsing; `by_category`: missing-info 1/10 only), so
+the gain reflects a small but consistent formatting improvement on a 30-example split — not
+evidence about Gemma 3 1B. Full artifacts: [`results/cpu_smoke/local_cpu_smoke_results.json`](results/cpu_smoke/local_cpu_smoke_results.json).
 
 ## Scientific contributions of this repository
 

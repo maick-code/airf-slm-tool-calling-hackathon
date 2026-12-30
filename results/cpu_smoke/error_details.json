@@ -1,0 +1,1456 @@
+{
+  "baseline": [
+    {
+      "id": "train-00062",
+      "request": "Hey! There's no power in Stellenbosch, please report it, and buy 400 rand worth of tokens for meter 6807220268777. Cheers.",
+      "expected": [
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Stellenbosch"
+          }
+        },
+        {
+          "tool": "buy_electricity_token",
+          "parameters": {
+            "meter_number": "6807220268777",
+            "amount": 400,
+            "currency": "ZAR"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "get_crop_price",
+        "parameters": {
+          "crop": null,
+          "location": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-00311",
+      "request": "Good day. I need to call the hospital and I have no airtime left. Get 2,000 Tanzanian shillings Halotel airtime for 0622697797. Thanks a lot for your help.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0622697797",
+          "amount": 2000,
+          "network": "Halotel"
+        }
+      },
+      "predicted": {
+        "tool": "get_crop_price",
+        "parameters": {
+          "crop": null,
+          "location": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02048",
+      "request": "Airtime 200 0814546493",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0814546493",
+          "amount": 200,
+          "network": null
+        }
+      },
+      "predicted": {
+        "tool": "get_weather",
+        "parameters": {
+          "location": null,
+          "date": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02173",
+      "request": "Good morning. Buy Telecel airtime worth 20 Ghana cedis for 020 563 8013. Thank you.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0205638013",
+          "amount": 20,
+          "network": "Telecel"
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02364",
+      "request": "2000 to Elikem Amegah on MoMo pls",
+      "expected": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": "Elikem Amegah",
+          "amount": 2000,
+          "currency": null,
+          "provider": "MoMo"
+        }
+      },
+      "predicted": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": null,
+          "time": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02641",
+      "request": "i want to pay a supplier abroad. pls covert k2000 into tanzanian shillings pls",
+      "expected": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": 2000,
+          "from_currency": "ZMW",
+          "to_currency": "TZS"
+        }
+      },
+      "predicted": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": null,
+          "time": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02988",
+      "request": "Hello. I hope you're doing well. I run a small provision shop. I need 10 birr Saf airtime for 0709130210. Thank you so much.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0709130210",
+          "amount": 10,
+          "network": "Saf"
+        }
+      },
+      "predicted": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": null,
+          "amount": null,
+          "currency": null,
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-04466",
+      "request": "Ssebo, buy UEDCL tokens for meter 1641 4818 626.",
+      "expected": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "16414818626",
+          "amount": null,
+          "currency": null
+        }
+      },
+      "predicted": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": null,
+          "amount": null,
+          "currency": null
+        }
+      },
+      "correct": false,
+      "error_type": "missed_value"
+    },
+    {
+      "id": "train-05037",
+      "request": "Hey! Report power outages in Cape Coast and Koforidua. You're a star.",
+      "expected": [
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Cape Coast"
+          }
+        },
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Koforidua"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": null,
+          "from_currency": null,
+          "to_currency": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-05735",
+      "request": "No power in Gacuriro, report pls",
+      "expected": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Gacuriro"
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "correct": false,
+      "error_type": "missed_value"
+    },
+    {
+      "id": "train-06484",
+      "request": "set a reminder on friday at 9.00am thx",
+      "expected": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": "friday",
+          "time": "09:00"
+        }
+      },
+      "predicted": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": null,
+          "amount": null,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-07767",
+      "request": "Hi there. I want the 1.5GB data plan that costs 20 on Globacom for 0235478554. Thank you so much.",
+      "expected": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "0235478554",
+          "amount": 20,
+          "network": "Globacom"
+        }
+      },
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-08505",
+      "request": "Hi there, please load 1.5k naira Globacom airtime on 08112832780. I need to call my mum. Thanks.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "08112832780",
+          "amount": 1500,
+          "network": "Globacom"
+        }
+      },
+      "predicted": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": null,
+          "time": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-08875",
+      "request": "Send 20,000 to Pastor Ouma and one hundred to Mwangi on MPESA. Thank you very much.",
+      "expected": [
+        {
+          "tool": "send_money",
+          "parameters": {
+            "recipient": "Ouma",
+            "amount": 20000,
+            "currency": null,
+            "provider": "MPESA"
+          }
+        },
+        {
+          "tool": "send_money",
+          "parameters": {
+            "recipient": "Mwangi",
+            "amount": 100,
+            "currency": null,
+            "provider": "MPESA"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": null,
+          "amount": null,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-09200",
+      "request": "Good day. I'm a hairdresser. What's the weather in Kisii today and tomorrow? I'd really appreciate it.",
+      "expected": [
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Kisii",
+            "date": "today"
+          }
+        },
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Kisii",
+            "date": "tomorrow"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "get_weather",
+        "parameters": {
+          "location": null,
+          "date": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-10172",
+      "request": "Boss, how much are sweet potatoes selling for? I want to know if it's a good time to sell. Thanks.",
+      "expected": {
+        "tool": "get_crop_price",
+        "parameters": {
+          "crop": "sweet potatoes",
+          "location": null
+        }
+      },
+      "predicted": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": null,
+          "amount": null,
+          "currency": null,
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-10237",
+      "request": "Okay so how much is left in my Opay wallet? And is it going to be sunny in Agodi this afternoon? Thanks.",
+      "expected": [
+        {
+          "tool": "check_balance",
+          "parameters": {
+            "provider": "Opay"
+          }
+        },
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Agodi",
+            "date": "today"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-10390",
+      "request": "Hello, set a reminder for my mum's birthday at 1:30 pm. It's very important. Kind regards.",
+      "expected": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": "my mum's birthday",
+          "date": null,
+          "time": "13:30"
+        }
+      },
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-10815",
+      "request": "Good day. I'm a university student. I need 100 Ghana cedis worth of tokens for meter number 6304 2294 237. We're about to run out of power. Thank you so much.",
+      "expected": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "63042294237",
+          "amount": 100,
+          "currency": "GHS"
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-11291",
+      "request": "Quick one: buy 10,000 airtime. Cheers.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": null,
+          "amount": 10000,
+          "network": null
+        }
+      },
+      "predicted": {
+        "tool": "get_weather",
+        "parameters": {
+          "location": null,
+          "date": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-11398",
+      "request": "Tena yistilign, is it going to be sunny in Kolfe tomorrow? Also, report that there's a blackout in Gerji. Thanks.",
+      "expected": [
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Kolfe",
+            "date": "tomorrow"
+          }
+        },
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Gerji"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-11838",
+      "request": "what's the tomatoes price around kilombero market today? and buy 500 halotel airtym for 0619159994 pls",
+      "expected": [
+        {
+          "tool": "get_crop_price",
+          "parameters": {
+            "crop": "tomatoes",
+            "location": "Kilombero"
+          }
+        },
+        {
+          "tool": "buy_airtime",
+          "parameters": {
+            "phone": "0619159994",
+            "amount": 500,
+            "network": "Halotel"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": null,
+          "amount": null,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-12121",
+      "request": "I want to pay a supplier abroad. What's the cedi to naira rate today? Kind regards.",
+      "expected": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": null,
+          "from_currency": "GHS",
+          "to_currency": "NGN"
+        }
+      },
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-12122",
+      "request": "i need data worth 10000 naira on glo for 0811 524 2387. after that, top up 09025607020 with ₦100 on airtel and report a power outage in benin city pls",
+      "expected": [
+        {
+          "tool": "buy_data",
+          "parameters": {
+            "phone": "08115242387",
+            "amount": 10000,
+            "network": "Glo"
+          }
+        },
+        {
+          "tool": "buy_airtime",
+          "parameters": {
+            "phone": "09025607020",
+            "amount": 100,
+            "network": "Airtel"
+          }
+        },
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Benin City"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": null,
+          "amount": null,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-12301",
+      "request": "Hello. I live in Songea. We have had no light for three days now, report it please. Thanks a lot for your help.",
+      "expected": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Songea"
+        }
+      },
+      "predicted": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": null,
+          "from_currency": null,
+          "to_currency": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-12552",
+      "request": "pls remnd me tomorrow morning to book the bus ticket pls",
+      "expected": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": "book the bus ticket",
+          "date": "tomorrow",
+          "time": null
+        }
+      },
+      "predicted": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": null,
+          "time": null
+        }
+      },
+      "correct": false,
+      "error_type": "missed_value"
+    },
+    {
+      "id": "train-12672",
+      "request": "Quick one: send 10k naira to Ronke on Kuda and remind me to call Ronke this Sat at 5 o'clock in the evening. You're a star.",
+      "expected": [
+        {
+          "tool": "send_money",
+          "parameters": {
+            "recipient": "Ronke",
+            "amount": 10000,
+            "currency": "NGN",
+            "provider": "Kuda"
+          }
+        },
+        {
+          "tool": "set_reminder",
+          "parameters": {
+            "task": "call Ronke",
+            "date": "saturday",
+            "time": "17:00"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": null,
+          "amount": null,
+          "currency": null,
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-13068",
+      "request": "Hi there. I need your help with something quick. I'm a mechanic. Report a power outage. The whole street is dark. Thanks a lot for your help.",
+      "expected": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "correct": true,
+      "error_type": null
+    },
+    {
+      "id": "train-13427",
+      "request": "Airtime 100 Airtel +250721616271",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "+250721616271",
+          "amount": 100,
+          "network": "Airtel"
+        }
+      },
+      "predicted": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": null,
+          "amount": null,
+          "currency": null,
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-14956",
+      "request": "Hey, please log a power cut for Port Harcourt, then what's the weather in Rumuokoro on Thursday?",
+      "expected": [
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Port Harcourt"
+          }
+        },
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Rumuokoro",
+            "date": "thursday"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": null,
+          "amount": null,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    }
+  ],
+  "lora_smoke": [
+    {
+      "id": "train-00062",
+      "request": "Hey! There's no power in Stellenbosch, please report it, and buy 400 rand worth of tokens for meter 6807220268777. Cheers.",
+      "expected": [
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Stellenbosch"
+          }
+        },
+        {
+          "tool": "buy_electricity_token",
+          "parameters": {
+            "meter_number": "6807220268777",
+            "amount": 400,
+            "currency": "ZAR"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Stellenbosch"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-00311",
+      "request": "Good day. I need to call the hospital and I have no airtime left. Get 2,000 Tanzanian shillings Halotel airtime for 0622697797. Thanks a lot for your help.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0622697797",
+          "amount": 2000,
+          "network": "Halotel"
+        }
+      },
+      "predicted": {
+        "tool": "get_crop_price",
+        "parameters": {
+          "crop": "Tanzanian shillings Halotel airtime",
+          "location": "Tanzania"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02048",
+      "request": "Airtime 200 0814546493",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0814546493",
+          "amount": 200,
+          "network": null
+        }
+      },
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "1234567890",
+          "amount": 100,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02173",
+      "request": "Good morning. Buy Telecel airtime worth 20 Ghana cedis for 020 563 8013. Thank you.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0205638013",
+          "amount": 20,
+          "network": "Telecel"
+        }
+      },
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "020 563 8013",
+          "amount": 20,
+          "network": "Telecel"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02364",
+      "request": "2000 to Elikem Amegah on MoMo pls",
+      "expected": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": "Elikem Amegah",
+          "amount": 2000,
+          "currency": null,
+          "provider": "MoMo"
+        }
+      },
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-02641",
+      "request": "i want to pay a supplier abroad. pls covert k2000 into tanzanian shillings pls",
+      "expected": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": 2000,
+          "from_currency": "ZMW",
+          "to_currency": "TZS"
+        }
+      },
+      "predicted": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": 1000,
+          "from_currency": "Zulu",
+          "to_currency": "Tanzanian"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_value"
+    },
+    {
+      "id": "train-02988",
+      "request": "Hello. I hope you're doing well. I run a small provision shop. I need 10 birr Saf airtime for 0709130210. Thank you so much.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "0709130210",
+          "amount": 10,
+          "network": "Saf"
+        }
+      },
+      "predicted": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": null,
+          "amount": null,
+          "currency": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-04466",
+      "request": "Ssebo, buy UEDCL tokens for meter 1641 4818 626.",
+      "expected": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "16414818626",
+          "amount": null,
+          "currency": null
+        }
+      },
+      "predicted": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "16414818",
+          "amount": 1000,
+          "currency": "USD"
+        }
+      },
+      "correct": false,
+      "error_type": "invented_value"
+    },
+    {
+      "id": "train-05037",
+      "request": "Hey! Report power outages in Cape Coast and Koforidua. You're a star.",
+      "expected": [
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Cape Coast"
+          }
+        },
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Koforidua"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Cape Coast"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-05735",
+      "request": "No power in Gacuriro, report pls",
+      "expected": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Gacuriro"
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Gacuriro"
+        }
+      },
+      "correct": true,
+      "error_type": null
+    },
+    {
+      "id": "train-06484",
+      "request": "set a reminder on friday at 9.00am thx",
+      "expected": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": "friday",
+          "time": "09:00"
+        }
+      },
+      "predicted": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": null,
+          "date": null,
+          "time": null
+        }
+      },
+      "correct": false,
+      "error_type": "missed_value"
+    },
+    {
+      "id": "train-07767",
+      "request": "Hi there. I want the 1.5GB data plan that costs 20 on Globacom for 0235478554. Thank you so much.",
+      "expected": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "0235478554",
+          "amount": 20,
+          "network": "Globacom"
+        }
+      },
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "0235478554",
+          "amount": 20,
+          "network": "Globacom"
+        }
+      },
+      "correct": true,
+      "error_type": null
+    },
+    {
+      "id": "train-08505",
+      "request": "Hi there, please load 1.5k naira Globacom airtime on 08112832780. I need to call my mum. Thanks.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "08112832780",
+          "amount": 1500,
+          "network": "Globacom"
+        }
+      },
+      "predicted": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": "my_mum",
+          "amount": 15000,
+          "currency": "Naira",
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-08875",
+      "request": "Send 20,000 to Pastor Ouma and one hundred to Mwangi on MPESA. Thank you very much.",
+      "expected": [
+        {
+          "tool": "send_money",
+          "parameters": {
+            "recipient": "Ouma",
+            "amount": 20000,
+            "currency": null,
+            "provider": "MPESA"
+          }
+        },
+        {
+          "tool": "send_money",
+          "parameters": {
+            "recipient": "Mwangi",
+            "amount": 100,
+            "currency": null,
+            "provider": "MPESA"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "12345",
+          "amount": 2000,
+          "currency": "MPESE"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-09200",
+      "request": "Good day. I'm a hairdresser. What's the weather in Kisii today and tomorrow? I'd really appreciate it.",
+      "expected": [
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Kisii",
+            "date": "today"
+          }
+        },
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Kisii",
+            "date": "tomorrow"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "1234567890",
+          "amount": 100,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-10172",
+      "request": "Boss, how much are sweet potatoes selling for? I want to know if it's a good time to sell. Thanks.",
+      "expected": {
+        "tool": "get_crop_price",
+        "parameters": {
+          "crop": "sweet potatoes",
+          "location": null
+        }
+      },
+      "predicted": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": 100,
+          "from_currency": "USD",
+          "to_currency": "EUR"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-10237",
+      "request": "Okay so how much is left in my Opay wallet? And is it going to be sunny in Agodi this afternoon? Thanks.",
+      "expected": [
+        {
+          "tool": "check_balance",
+          "parameters": {
+            "provider": "Opay"
+          }
+        },
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Agodi",
+            "date": "today"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": 100,
+          "from_currency": "USD",
+          "to_currency": "EUR"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-10390",
+      "request": "Hello, set a reminder for my mum's birthday at 1:30 pm. It's very important. Kind regards.",
+      "expected": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": "my mum's birthday",
+          "date": null,
+          "time": "13:30"
+        }
+      },
+      "predicted": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": "my_mum's_birthday",
+          "date": "1/1/2023",
+          "time": "1:30pm"
+        }
+      },
+      "correct": false,
+      "error_type": "invented_value"
+    },
+    {
+      "id": "train-10815",
+      "request": "Good day. I'm a university student. I need 100 Ghana cedis worth of tokens for meter number 6304 2294 237. We're about to run out of power. Thank you so much.",
+      "expected": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "63042294237",
+          "amount": 100,
+          "currency": "GHS"
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "100 Ghana cedis"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-11291",
+      "request": "Quick one: buy 10,000 airtime. Cheers.",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": null,
+          "amount": 10000,
+          "network": null
+        }
+      },
+      "predicted": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "123456789",
+          "amount": 10000,
+          "network": "yahoo"
+        }
+      },
+      "correct": false,
+      "error_type": "invented_value"
+    },
+    {
+      "id": "train-11398",
+      "request": "Tena yistilign, is it going to be sunny in Kolfe tomorrow? Also, report that there's a blackout in Gerji. Thanks.",
+      "expected": [
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Kolfe",
+            "date": "tomorrow"
+          }
+        },
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Gerji"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Kolfe"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-11838",
+      "request": "what's the tomatoes price around kilombero market today? and buy 500 halotel airtym for 0619159994 pls",
+      "expected": [
+        {
+          "tool": "get_crop_price",
+          "parameters": {
+            "crop": "tomatoes",
+            "location": "Kilombero"
+          }
+        },
+        {
+          "tool": "buy_airtime",
+          "parameters": {
+            "phone": "0619159994",
+            "amount": 500,
+            "network": "Halotel"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": null,
+          "amount": 500,
+          "network": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-12121",
+      "request": "I want to pay a supplier abroad. What's the cedi to naira rate today? Kind regards.",
+      "expected": {
+        "tool": "convert_currency",
+        "parameters": {
+          "amount": null,
+          "from_currency": "GHS",
+          "to_currency": "NGN"
+        }
+      },
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": null
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-12122",
+      "request": "i need data worth 10000 naira on glo for 0811 524 2387. after that, top up 09025607020 with ₦100 on airtel and report a power outage in benin city pls",
+      "expected": [
+        {
+          "tool": "buy_data",
+          "parameters": {
+            "phone": "08115242387",
+            "amount": 10000,
+            "network": "Glo"
+          }
+        },
+        {
+          "tool": "buy_airtime",
+          "parameters": {
+            "phone": "09025607020",
+            "amount": 100,
+            "network": "Airtel"
+          }
+        },
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Benin City"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "buy_data",
+        "parameters": {
+          "phone": "08115242387",
+          "amount": 0.1,
+          "network": "airtel"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-12301",
+      "request": "Hello. I live in Songea. We have had no light for three days now, report it please. Thanks a lot for your help.",
+      "expected": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Songea"
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Songea"
+        }
+      },
+      "correct": true,
+      "error_type": null
+    },
+    {
+      "id": "train-12552",
+      "request": "pls remnd me tomorrow morning to book the bus ticket pls",
+      "expected": {
+        "tool": "set_reminder",
+        "parameters": {
+          "task": "book the bus ticket",
+          "date": "tomorrow",
+          "time": null
+        }
+      },
+      "predicted": {
+        "tool": "check_balance",
+        "parameters": {
+          "provider": "USB"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-12672",
+      "request": "Quick one: send 10k naira to Ronke on Kuda and remind me to call Ronke this Sat at 5 o'clock in the evening. You're a star.",
+      "expected": [
+        {
+          "tool": "send_money",
+          "parameters": {
+            "recipient": "Ronke",
+            "amount": 10000,
+            "currency": "NGN",
+            "provider": "Kuda"
+          }
+        },
+        {
+          "tool": "set_reminder",
+          "parameters": {
+            "task": "call Ronke",
+            "date": "saturday",
+            "time": "17:00"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "send_money",
+        "parameters": {
+          "recipient": "Ronke",
+          "amount": 1000,
+          "currency": "Kuda",
+          "provider": "Ronke"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    },
+    {
+      "id": "train-13068",
+      "request": "Hi there. I need your help with something quick. I'm a mechanic. Report a power outage. The whole street is dark. Thanks a lot for your help.",
+      "expected": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": null
+        }
+      },
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "the_street_darkness_power_outage"
+        }
+      },
+      "correct": false,
+      "error_type": "invented_value"
+    },
+    {
+      "id": "train-13427",
+      "request": "Airtime 100 Airtel +250721616271",
+      "expected": {
+        "tool": "buy_airtime",
+        "parameters": {
+          "phone": "+250721616271",
+          "amount": 100,
+          "network": "Airtel"
+        }
+      },
+      "predicted": {
+        "tool": "buy_electricity_token",
+        "parameters": {
+          "meter_number": "100",
+          "amount": 100,
+          "currency": "EUR"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_tool"
+    },
+    {
+      "id": "train-14956",
+      "request": "Hey, please log a power cut for Port Harcourt, then what's the weather in Rumuokoro on Thursday?",
+      "expected": [
+        {
+          "tool": "report_outage",
+          "parameters": {
+            "location": "Port Harcourt"
+          }
+        },
+        {
+          "tool": "get_weather",
+          "parameters": {
+            "location": "Rumuokoro",
+            "date": "thursday"
+          }
+        }
+      ],
+      "predicted": {
+        "tool": "report_outage",
+        "parameters": {
+          "location": "Rumuokoro"
+        }
+      },
+      "correct": false,
+      "error_type": "wrong_call_count"
+    }
+  ]
+}

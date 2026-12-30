@@ -1,0 +1,223 @@
+{
+  "train-00062": {
+    "tool": "get_crop_price",
+    "parameters": {
+      "crop": null,
+      "location": null
+    }
+  },
+  "train-00311": {
+    "tool": "get_crop_price",
+    "parameters": {
+      "crop": null,
+      "location": null
+    }
+  },
+  "train-02048": {
+    "tool": "get_weather",
+    "parameters": {
+      "location": null,
+      "date": null
+    }
+  },
+  "train-02173": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": null
+    }
+  },
+  "train-02364": {
+    "tool": "set_reminder",
+    "parameters": {
+      "task": null,
+      "date": null,
+      "time": null
+    }
+  },
+  "train-02641": {
+    "tool": "set_reminder",
+    "parameters": {
+      "task": null,
+      "date": null,
+      "time": null
+    }
+  },
+  "train-02988": {
+    "tool": "send_money",
+    "parameters": {
+      "recipient": null,
+      "amount": null,
+      "currency": null,
+      "provider": null
+    }
+  },
+  "train-04466": {
+    "tool": "buy_electricity_token",
+    "parameters": {
+      "meter_number": null,
+      "amount": null,
+      "currency": null
+    }
+  },
+  "train-05037": {
+    "tool": "convert_currency",
+    "parameters": {
+      "amount": null,
+      "from_currency": null,
+      "to_currency": null
+    }
+  },
+  "train-05735": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": null
+    }
+  },
+  "train-06484": {
+    "tool": "buy_airtime",
+    "parameters": {
+      "phone": null,
+      "amount": null,
+      "network": null
+    }
+  },
+  "train-07767": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": null
+    }
+  },
+  "train-08505": {
+    "tool": "set_reminder",
+    "parameters": {
+      "task": null,
+      "date": null,
+      "time": null
+    }
+  },
+  "train-08875": {
+    "tool": "buy_airtime",
+    "parameters": {
+      "phone": null,
+      "amount": null,
+      "network": null
+    }
+  },
+  "train-09200": {
+    "tool": "get_weather",
+    "parameters": {
+      "location": null,
+      "date": null
+    }
+  },
+  "train-10172": {
+    "tool": "send_money",
+    "parameters": {
+      "recipient": null,
+      "amount": null,
+      "currency": null,
+      "provider": null
+    }
+  },
+  "train-10237": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": null
+    }
+  },
+  "train-10390": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": null
+    }
+  },
+  "train-10815": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": null
+    }
+  },
+  "train-11291": {
+    "tool": "get_weather",
+    "parameters": {
+      "location": null,
+      "date": null
+    }
+  },
+  "train-11398": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": null
+    }
+  },
+  "train-11838": {
+    "tool": "buy_airtime",
+    "parameters": {
+      "phone": null,
+      "amount": null,
+      "network": null
+    }
+  },
+  "train-12121": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": null
+    }
+  },
+  "train-12122": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": null,
+      "amount": null,
+      "network": null
+    }
+  },
+  "train-12301": {
+    "tool": "convert_currency",
+    "parameters": {
+      "amount": null,
+      "from_currency": null,
+      "to_currency": null
+    }
+  },
+  "train-12552": {
+    "tool": "set_reminder",
+    "parameters": {
+      "task": null,
+      "date": null,
+      "time": null
+    }
+  },
+  "train-12672": {
+    "tool": "send_money",
+    "parameters": {
+      "recipient": null,
+      "amount": null,
+      "currency": null,
+      "provider": null
+    }
+  },
+  "train-13068": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": null
+    }
+  },
+  "train-13427": {
+    "tool": "send_money",
+    "parameters": {
+      "recipient": null,
+      "amount": null,
+      "currency": null,
+      "provider": null
+    }
+  },
+  "train-14956": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": null,
+      "amount": null,
+      "network": null
+    }
+  }
+}

@@ -46,6 +46,11 @@
 
 **Key takeaway (write after the run):** [one sentence comparing the two conditions and naming the largest failure mode.]
 
+**Exploratory CPU preview (not the official protocol, n = 30, SmolLM2-135M-Instruct, 150 training examples):**
+zero-shot exact match 0.033 (1/30, all via fallback) vs LoRA 0.100 (3/30); largest LoRA failure modes
+`wrong_tool` (11) and `wrong_call_count` (10), with 4 `invented_value` errors. Official Gemma 3 1B
+results require a Colab T4 run and remain `TBD`.
+
 ## 5. Error analysis (bottom left)
 
 | Error type | Zero-shot | QLoRA |

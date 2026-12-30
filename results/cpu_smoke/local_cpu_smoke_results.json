@@ -1,0 +1,496 @@
+{
+  "protocol": "exploratory_cpu_smoke",
+  "warning": "Exploratory CPU smoke run with a small non-gated model on a reduced subset. NOT the official Gemma 3 1B QLoRA protocol and not comparable to the leaderboard.",
+  "config": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "train_size": 150,
+    "val_per_category": 10,
+    "eval_batch_size": 4,
+    "max_new_tokens": 256,
+    "max_sequence_length": 1024,
+    "style": "minimal",
+    "seed": 2026,
+    "output_dir": "C:\\Users\\Administrator\\Documents\\AIMS\\results\\cpu_smoke"
+  },
+  "n_validation": 30,
+  "n_train_subset": 150,
+  "training": {
+    "train_runtime_seconds": 1896.0778,
+    "train_loss": 0.6627449871678102,
+    "epochs": 2.0,
+    "log_entries": 39
+  },
+  "baseline": {
+    "fallback_count": 30,
+    "seconds": 582.1157248020172,
+    "metrics": {
+      "n": 30,
+      "n_correct": 1,
+      "overall": 0.03333333333333333,
+      "valid_format_fraction": 1.0,
+      "tool_sequence_accuracy": 0.13333333333333333,
+      "by_category": {
+        "missing_info": {
+          "n": 10,
+          "correct": 1,
+          "accuracy": 0.1
+        },
+        "multiple": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "single": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_country": {
+        "ET": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "GH": {
+          "n": 6,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "KE": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "NG": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "RW": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "TZ": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "UG": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "ZA": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "ZM": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_style": {
+        "casual": {
+          "n": 7,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "chat": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "detailed": {
+          "n": 7,
+          "correct": 1,
+          "accuracy": 0.14285714285714285
+        },
+        "formal": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "local": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "short": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_kind": {
+        "complete": {
+          "n": 7,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "different_tools": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "in_passing": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "missing_1": {
+          "n": 8,
+          "correct": 1,
+          "accuracy": 0.125
+        },
+        "missing_2": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "same_tool": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "shared_values": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "size_distractor": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "story": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "three_tools": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tool": {
+        "buy_airtime": {
+          "n": 7,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "buy_data": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "buy_electricity_token": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "check_balance": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "convert_currency": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "get_crop_price": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "get_weather": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "report_outage": {
+          "n": 6,
+          "correct": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "send_money": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "set_reminder": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_n_calls": {
+        "1": {
+          "n": 20,
+          "correct": 1,
+          "accuracy": 0.05
+        },
+        "2": {
+          "n": 9,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "3": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "error_breakdown": {
+        "missed_value": 3,
+        "wrong_call_count": 10,
+        "wrong_tool": 16
+      }
+    }
+  },
+  "lora_smoke": {
+    "fallback_count": 1,
+    "eval_seconds": 201.34569549560547,
+    "metrics": {
+      "n": 30,
+      "n_correct": 3,
+      "overall": 0.1,
+      "valid_format_fraction": 1.0,
+      "tool_sequence_accuracy": 0.3,
+      "by_category": {
+        "missing_info": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "multiple": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "single": {
+          "n": 10,
+          "correct": 3,
+          "accuracy": 0.3
+        }
+      },
+      "by_country": {
+        "ET": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "GH": {
+          "n": 6,
+          "correct": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "KE": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "NG": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "RW": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "TZ": {
+          "n": 5,
+          "correct": 1,
+          "accuracy": 0.2
+        },
+        "UG": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "ZA": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "ZM": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_style": {
+        "casual": {
+          "n": 7,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "chat": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "detailed": {
+          "n": 7,
+          "correct": 2,
+          "accuracy": 0.2857142857142857
+        },
+        "formal": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "local": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "short": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        }
+      },
+      "by_kind": {
+        "complete": {
+          "n": 7,
+          "correct": 1,
+          "accuracy": 0.14285714285714285
+        },
+        "different_tools": {
+          "n": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "in_passing": {
+          "n": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "missing_1": {
+          "n": 8,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "missing_2": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "same_tool": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "shared_values": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "size_distractor": {
+          "n": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "story": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "three_tools": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_tool": {
+        "buy_airtime": {
+          "n": 7,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "buy_data": {
+          "n": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        "buy_electricity_token": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "check_balance": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "convert_currency": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "get_crop_price": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "get_weather": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "report_outage": {
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "send_money": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "set_reminder": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_n_calls": {
+        "1": {
+          "n": 20,
+          "correct": 3,
+          "accuracy": 0.15
+        },
+        "2": {
+          "n": 9,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "3": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "error_breakdown": {
+        "invented_value": 4,
+        "missed_value": 1,
+        "wrong_call_count": 10,
+        "wrong_tool": 11,
+        "wrong_value": 1
+      }
+    }
+  },
+  "comparison": {
+    "exact_match_baseline": 0.03333333333333333,
+    "exact_match_lora": 0.1,
+    "absolute_gain": 0.0667
+  }
+}

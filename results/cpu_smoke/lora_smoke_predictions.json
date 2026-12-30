@@ -1,0 +1,221 @@
+{
+  "train-00062": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "Stellenbosch"
+    }
+  },
+  "train-00311": {
+    "tool": "get_crop_price",
+    "parameters": {
+      "crop": "Tanzanian shillings Halotel airtime",
+      "location": "Tanzania"
+    }
+  },
+  "train-02048": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": "1234567890",
+      "amount": 100,
+      "network": null
+    }
+  },
+  "train-02173": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": "020 563 8013",
+      "amount": 20,
+      "network": "Telecel"
+    }
+  },
+  "train-02364": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": null
+    }
+  },
+  "train-02641": {
+    "tool": "convert_currency",
+    "parameters": {
+      "amount": 1000,
+      "from_currency": "Zulu",
+      "to_currency": "Tanzanian"
+    }
+  },
+  "train-02988": {
+    "tool": "buy_electricity_token",
+    "parameters": {
+      "meter_number": null,
+      "amount": null,
+      "currency": null
+    }
+  },
+  "train-04466": {
+    "tool": "buy_electricity_token",
+    "parameters": {
+      "meter_number": "16414818",
+      "amount": 1000,
+      "currency": "USD"
+    }
+  },
+  "train-05037": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "Cape Coast"
+    }
+  },
+  "train-05735": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "Gacuriro"
+    }
+  },
+  "train-06484": {
+    "tool": "set_reminder",
+    "parameters": {
+      "task": null,
+      "date": null,
+      "time": null
+    }
+  },
+  "train-07767": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": "0235478554",
+      "amount": 20,
+      "network": "Globacom"
+    }
+  },
+  "train-08505": {
+    "tool": "send_money",
+    "parameters": {
+      "recipient": "my_mum",
+      "amount": 15000,
+      "currency": "Naira",
+      "provider": null
+    }
+  },
+  "train-08875": {
+    "tool": "buy_electricity_token",
+    "parameters": {
+      "meter_number": "12345",
+      "amount": 2000,
+      "currency": "MPESE"
+    }
+  },
+  "train-09200": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": "1234567890",
+      "amount": 100,
+      "network": null
+    }
+  },
+  "train-10172": {
+    "tool": "convert_currency",
+    "parameters": {
+      "amount": 100,
+      "from_currency": "USD",
+      "to_currency": "EUR"
+    }
+  },
+  "train-10237": {
+    "tool": "convert_currency",
+    "parameters": {
+      "amount": 100,
+      "from_currency": "USD",
+      "to_currency": "EUR"
+    }
+  },
+  "train-10390": {
+    "tool": "set_reminder",
+    "parameters": {
+      "task": "my_mum's_birthday",
+      "date": "1/1/2023",
+      "time": "1:30pm"
+    }
+  },
+  "train-10815": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "100 Ghana cedis"
+    }
+  },
+  "train-11291": {
+    "tool": "buy_airtime",
+    "parameters": {
+      "phone": "123456789",
+      "amount": 10000,
+      "network": "yahoo"
+    }
+  },
+  "train-11398": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "Kolfe"
+    }
+  },
+  "train-11838": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": null,
+      "amount": 500,
+      "network": null
+    }
+  },
+  "train-12121": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": null
+    }
+  },
+  "train-12122": {
+    "tool": "buy_data",
+    "parameters": {
+      "phone": "08115242387",
+      "amount": 0.1,
+      "network": "airtel"
+    }
+  },
+  "train-12301": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "Songea"
+    }
+  },
+  "train-12552": {
+    "tool": "check_balance",
+    "parameters": {
+      "provider": "USB"
+    }
+  },
+  "train-12672": {
+    "tool": "send_money",
+    "parameters": {
+      "recipient": "Ronke",
+      "amount": 1000,
+      "currency": "Kuda",
+      "provider": "Ronke"
+    }
+  },
+  "train-13068": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "the_street_darkness_power_outage"
+    }
+  },
+  "train-13427": {
+    "tool": "buy_electricity_token",
+    "parameters": {
+      "meter_number": "100",
+      "amount": 100,
+      "currency": "EUR"
+    }
+  },
+  "train-14956": {
+    "tool": "report_outage",
+    "parameters": {
+      "location": "Rumuokoro"
+    }
+  }
+}

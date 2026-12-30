@@ -98,7 +98,7 @@ Dataset statistics, verified by `src/data_loader.py` (notebook 01):
 | Dev | 2,000 | request + offered tools only |
 | Test | 4,000 (hidden) | request + offered tools only |
 
-Training scenarios are balanced across three categories: 60% single-action (`single`), 20%
+Training scenarios are distributed across three categories: 60% single-action (`single`), 20%
 missing-information (`missing_info`, with one or more `null` parameters) and 20% multi-action
 (`multiple`, up to three ordered calls). They span nine countries, six language styles (formal,
 casual, local, chat shorthand, short, detailed) and ten tools. The dev and test splits use
@@ -236,6 +236,37 @@ errors (`missed_value`, `wrong_value`), which is the central safety concern for 
 | Wall-clock training time (T4) | TBD |
 | Final training loss | TBD |
 | Adapter size on disk | TBD |
+
+### 6.5 Exploratory CPU smoke run (not the official protocol)
+
+Because the local machine has no CUDA GPU, the official Gemma 3 1B notebook could not be
+executed. To check the pipeline end-to-end before a Colab T4 run, the same `src/` modules were
+tested on CPU with `HuggingFaceTB/SmolLM2-135M-Instruct`, a 150-example balanced training
+subset (50 per category), a 30-example validation split (10 per category), the `minimal` prompt
+and fp32 LoRA (r=8, alpha=16, dropout 0.05, lr 3e-4, 2 epochs, effective batch 8; 38 optimizer
+steps, 31.6 min on 6 CPU cores, final training loss 0.663). These numbers are exploratory only
+and are not comparable to the official protocol or leaderboard.
+
+| Condition (n = 30) | Exact match | Tool-sequence accuracy | Fallback count | Valid format |
+|---|---:|---:|---:|---:|
+| Zero-shot SmolLM2-135M | 0.033 (1/30) | 0.133 (4/30) | 30 | 1.000 (after fallback) |
+| LoRA SmolLM2-135M | 0.100 (3/30) | 0.300 (9/30) | 1 | 1.000 |
+
+| Error type | Zero-shot | LoRA |
+|---|---:|---:|
+| `wrong_tool` | 16 | 11 |
+| `wrong_call_count` | 10 | 10 |
+| `missed_value` | 3 | 1 |
+| `invented_value` | 0 | 4 |
+| `wrong_value` | 0 | 1 |
+
+In the zero-shot condition all 30 raw generations failed JSON parsing and the single correct
+answer came from the schema-shaped fallback (first offered tool, all parameters `null`), so the
+apparent format validity is an artifact of post-processing. After LoRA training, 29/30 outputs
+parsed directly (1 fallback) and accuracy improved on single-action requests (3/10 vs 0/10),
+while missing-information and multi-action requests remained at 0/10. The emergence of
+`invented_value` errors (4/30) is the most consequential failure mode for financial tools and
+motivates the safety discussion. Artifacts: `results/cpu_smoke/local_cpu_smoke_results.json`.
 
 ## 7. Error analysis
 
